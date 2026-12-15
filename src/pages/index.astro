@@ -130,6 +130,24 @@
         position: relative;
         white-space: nowrap;
         border-right: 1px solid var(--border-color);
+        overflow: hidden;
+      }
+
+      .service-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+        transform: skewX(-20deg);
+        pointer-events: none;
+      }
+
+      .service-item:hover::before {
+        left: 150%;
+        transition: left 0.6s ease;
       }
 
       .service-item:last-child { border-right: none; }
@@ -151,6 +169,13 @@
       .service-item:hover svg, .service-item.active svg {
         stroke: var(--accent);
         transform: translateY(-2px);
+        filter: drop-shadow(0 0 4px var(--glow)) drop-shadow(0 0 12px var(--glow));
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .service-item:hover svg, .service-item.active svg {
+          filter: none;
+        }
       }
 
       .service-item::after {
@@ -177,7 +202,7 @@
         gap: 0.3rem;
         flex-shrink: 0;
         padding: 0 1rem;
-        border-left: 1px solid var(--border-color);
+        border-left: none;
       }
 
       .additional-title {
@@ -240,7 +265,7 @@
         gap: 0.25rem;
         flex: 0 0 auto;
         padding: 0 1rem;
-        border-left: 1px solid var(--border-color);
+        border-left: none;
         white-space: nowrap;
       }
 
@@ -258,7 +283,7 @@
         color: var(--text-muted);
         text-decoration: none;
         font-size: 0.78rem;
-        transition: color 0.2s ease;
+        transition: all 0.3s ease;
         padding: 0.1rem 0;
         white-space: nowrap;
       }
@@ -271,10 +296,26 @@
         stroke: currentColor;
         stroke-width: 1.8;
         fill: none;
+        transition: all 0.3s ease;
       }
 
       .additional-link:hover {
         color: var(--accent);
+        transform: translateX(3px);
+      }
+
+      .additional-link:hover svg {
+        stroke: var(--accent);
+        filter: drop-shadow(0 0 5px var(--glow));
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .additional-link, .additional-link svg {
+          transition: none;
+        }
+        .additional-link:hover {
+          transform: none;
+        }
       }
 
       /* Theme Controls */
@@ -306,6 +347,14 @@
         transform: scale(1.1);
       }
 
+        /* Mobile additions - hidden on desktop */
+        .mobile-additional-grid {
+          display: none;
+        }
+        .mobile-divider {
+          display: none;
+        }
+
       /* Responsive Header */
       @media (max-width: 1024px) {
         .header-container {
@@ -317,8 +366,12 @@
             "divider divider"
             "extras extras";
           align-items: center;
-          gap: 0.75rem 1rem;
+          gap: 0.5rem;
           padding: 0.75rem 1rem;
+        }
+
+        @media (max-width: 360px) {
+          .header-container { padding: 0.5rem; }
         }
 
         .brand { grid-area: brand; }
@@ -333,6 +386,18 @@
           width: 100%;
           justify-content: space-between;
           align-self: auto;
+          gap: 0.2rem;
+        }
+
+        .service-item {
+          font-size: 0.78rem;
+          padding: 0.4rem 0.2rem;
+          border-right: none;
+        }
+
+        .service-item svg {
+          width: 20px;
+          height: 20px;
         }
 
         .additional-services {
@@ -529,6 +594,22 @@
     </main>
 
     <script>
+      import { gsap } from "gsap";
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!prefersReducedMotion) {
+        gsap.set([".brand", ".service-item", ".additional-services", ".controls"], { opacity: 0, y: 10 });
+        const tl = gsap.timeline();
+        tl.to([".brand", ".service-item", ".additional-services", ".controls"], {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: "power2.out"
+        });
+      }
+
       const root = document.documentElement;
       const leds = document.querySelectorAll('.led');
 
