@@ -7,6 +7,6 @@
     "preview": "astro preview"
   },
   "devDependencies": {
-    "astro": "^5.0.0"
+    "astro": "4.16.19"
   }
 }
