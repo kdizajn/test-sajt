@@ -423,14 +423,22 @@
         .mobile-additional-grid {
           grid-area: extras;
           display: grid;
-          grid-template-columns: 1fr;
-          gap: 0.25rem;
+          grid-template-columns: 1fr 1fr;
+          gap: 0.5rem 1rem;
           width: 100%;
-          padding-bottom: 0.2rem;
+          padding-bottom: 0.5rem;
         }
 
         .mobile-additional-grid .additional-link {
-          font-size: 0.82rem;
+          font-size: 0.78rem;
+          padding: 0.2rem 0;
+          justify-content: flex-start;
+        }
+
+        .mobile-additional-grid .additional-link svg {
+          width: 16px;
+          height: 16px;
+        }
           padding: 0.3rem 0;
         }
       }
@@ -513,9 +521,101 @@
         transition: all 0.3s ease;
       }
 
+      .hero {
+        position: relative;
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        padding: 4rem 1.5rem;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+
+      .sun-glow {
+        position: absolute;
+        top: -30%;
+        left: -20%;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(230, 180, 100, 0.12) 0%, transparent 70%);
+        filter: blur(120px);
+        z-index: 1;
+      }
+
+      .light-curves {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 700px;
+      }
+
+      .hero-title {
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-desc {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-bottom: 2.5rem;
+        max-width: 500px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn-primary, .btn-secondary {
+        padding: 0.8rem 1.8rem;
+        font-weight: 600;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--text-main);
+        border: 1px solid var(--border-color);
+      }
+
       .btn-primary:hover {
-        box-shadow: 0 0 25px var(--glow);
-        transform: translateY(-2px);
+        box-shadow: 0 0 20px var(--glow);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent);
+      }
+
+      @media (max-width: 768px) {
+        .hero-title { font-size: 2.5rem; }
+        .hero-actions { flex-direction: column; }
       }
     </style>
   </head>
@@ -579,18 +679,51 @@
         <!-- Mobile additions -->
         <div class="mobile-divider"></div>
         <div class="mobile-additional-grid">
-          <a href="#hosting" class="additional-link">• Hosting</a>
-          <a href="#domeni" class="additional-link">• Domeni</a>
-          <a href="#seo" class="additional-link">• SEO optimizacija</a>
-          <a href="#odrzavanje" class="additional-link">• Održavanje sajtova</a>
+          <a href="#hosting" class="additional-link">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>
+            <span>Hosting</span>
+          </a>
+          <a href="#domeni" class="additional-link">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+            <span>Domeni</span>
+          </a>
+          <a href="#seo" class="additional-link">
+            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/></svg>
+            <span>SEO</span>
+          </a>
+          <a href="#odrzavanje" class="additional-link">
+            <svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/><path d="M3 4v5h5"/></svg>
+            <span>Održavanje</span>
+          </a>
         </div>
       </div>
     </header>
 
-    <main>
-      <h1 class="hero-title">kDizajn</h1>
-      <p style="color: var(--text-muted); max-width: 600px; margin: 0;">Kreiramo moderne web sajtove, jedinstvene vizuelne identitete i profesionalna grafička rešenja koja vaše ideje pretvaraju u prepoznatljiv brend.</p>
-      <button class="btn-primary">Započnimo saradnju</button>
+    <main class="hero">
+      <div class="hero-bg">
+        <div class="sun-glow"></div>
+        <svg class="light-curves" viewBox="0 0 1000 500" preserveAspectRatio="none">
+          <defs>
+            <filter id="blurFilter" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+            </filter>
+          </defs>
+          <path d="M0,450 C300,150 700,550 1000,50" stroke="#087DEB" stroke-width="40" fill="none" opacity="0.4" filter="url(#blurFilter)" />
+          <path d="M0,500 C400,200 800,600 1000,150" stroke="#8E183E" stroke-width="35" fill="none" opacity="0.35" filter="url(#blurFilter)" />
+          <path d="M0,350 C200,50 500,450 1000,0" stroke="#285B32" stroke-width="30" fill="none" opacity="0.3" filter="url(#blurFilter)" />
+          <path d="M0,450 C300,150 700,550 1000,50" stroke="#087DEB" stroke-width="2" fill="none" opacity="0.8" />
+          <path d="M0,500 C400,200 800,600 1000,150" stroke="#8E183E" stroke-width="2" fill="none" opacity="0.7" />
+          <path d="M0,350 C200,50 500,450 1000,0" stroke="#285B32" stroke-width="2" fill="none" opacity="0.6" />
+        </svg>
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-title">Dizajn koji<br>ostavlja utisak.</h1>
+        <p class="hero-desc">Kreiramo moderne web sajtove, jedinstvene vizuelne identitete i profesionalna grafička rešenja koja vaše ideje pretvaraju u prepoznatljiv brend.</p>
+        <div class="hero-actions">
+          <button class="btn-primary">Započnimo saradnju</button>
+          <button class="btn-secondary">Pogledajte naše usluge</button>
+        </div>
+      </div>
     </main>
 
     <script>
