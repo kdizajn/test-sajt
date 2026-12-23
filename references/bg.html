@@ -187,21 +187,13 @@
       });
     });
 
-    // 4) disanje zlatnog sjaja
-    gsap.to('.kd-bg__bokeh i', {
-      opacity: '+=0.25', scale: 1.12, duration: 4, ease: 'sine.inOut',
-      yoyo: true, repeat: -1, stagger: { each: .7, from: 'random' }
-    });
-
-    // 5) blagi parallax na miš
+    // 4) blagi parallax na miš
     const svg = document.querySelector('.kd-bg__svg');
-    const bok = document.querySelector('.kd-bg__bokeh');
     const mx = gsap.quickTo(svg, 'x', { duration: 1.2, ease: 'power3' });
     const my = gsap.quickTo(svg, 'y', { duration: 1.2, ease: 'power3' });
-    const bx = gsap.quickTo(bok, 'x', { duration: 1.6, ease: 'power3' });
     addEventListener('pointermove', e => {
       const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
-      mx(nx * -24); my(ny * -14); bx(nx * 14);
+      mx(nx * -24); my(ny * -14);
     });
   }
 </script>

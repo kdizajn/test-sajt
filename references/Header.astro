@@ -1,0 +1,246 @@
+---
+/**
+ * Header – kDizajn zaglavlje (logo, tekst, usluge, linkovi, prekidači teme).
+ * Boja teme je CSS promenljiva --accent (plava / crvena / zelena); klik na krug u uglu je menja svuda na stranici.
+ * Potrebno: npm i @fontsource/poppins   (ikonice su već u ./icons.ts)
+ */
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700-italic.css';
+import { icons } from './icons';
+
+interface Props { logo?: string }
+const { logo = '/images/kdizajn-icon.webp' } = Astro.props;
+
+// SVG ikonica -> maska (da kosi sjaj prelazi samo preko oblika ikonice, a ne preko cele kutije)
+const mask = (name: string) => {
+  const i = icons[name];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${i.vb}"><path d="${i.d}"/></svg>`;
+  return `url(data:image/svg+xml,${encodeURIComponent(svg)})`;
+};
+
+const main = [
+  { icon: 'desktop', label: 'Web dizajn',         href: '/#web-dizajn',         color: '#1fb6ff' },
+  { icon: 'pen-nib', label: 'Logo dizajn',        href: '/#logo-dizajn',        color: '#ff3b3b' },
+  { icon: 'print',   label: 'Priprema za\u00a0štampu', href: '/#priprema-za-stampu', color: '#22e06b' },
+];
+const links = [
+  { icon: 'globe',            label: 'Hosting',           href: '/#hosting' },
+  { icon: 'server',           label: 'Domeni',            href: '/#domeni' },
+  { icon: 'magnifying-glass', label: 'SEO optimizacija',  href: '/#seo' },
+  { icon: 'gear',             label: 'Održavanje sajtova', href: '/#odrzavanje' },
+];
+const themes = [
+  { id: 'blue',  label: 'Plava tema',   color: '#00b8ff' },
+  { id: 'red',   label: 'Crvena tema',  color: '#ff2d3d' },
+  { id: 'green', label: 'Zelena tema',  color: '#22e06b' },
+];
+---
+
+<!-- postavlja sačuvanu temu odmah, pre iscrtavanja (da ne bljesne plava) -->
+<script is:inline>
+  (function () { try { var t = localStorage.getItem('kd-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+</script>
+
+<header class="hd">
+  <a class="brand" href="/" aria-label="kDizajn – početna">
+    <span class="logo fx" style={`--mask:url(${logo})`}>
+      <img src={logo} width="128" height="128" alt="" />
+    </span>
+    <span class="vline"></span>
+    <span class="brand-txt">
+      <span class="brand-name" data-text="kDizajn">kDizajn</span>
+      <span class="brand-sub">WEB • GRAFIČKI DIZAJN • ŠTAMPA</span>
+    </span>
+  </a>
+
+  <span class="vline v-main"></span>
+
+  <nav class="main" aria-label="Usluge">
+    {main.map((m, i) => (
+      <>
+        {i > 0 && <span class="vline"></span>}
+        <a class="item" href={m.href} style={`--c:${m.color}`}>
+          <span class="ico fx" style={`--mask:${mask(m.icon)}`}>
+            <svg viewBox={icons[m.icon].vb} aria-hidden="true"><path d={icons[m.icon].d} /></svg>
+          </span>
+          <span class="lbl">{m.label}</span>
+        </a>
+      </>
+    ))}
+  </nav>
+
+  <span class="vline v-links"></span>
+
+  <ul class="links">
+    {links.map((l) => (
+      <li>
+        <a class="link" href={l.href}>
+          <span class="ico sm fx" style={`--mask:${mask(l.icon)}`}>
+            <svg viewBox={icons[l.icon].vb} aria-hidden="true"><path d={icons[l.icon].d} /></svg>
+          </span>
+          <span class="lbl">{l.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="themes" role="group" aria-label="Tema boja">
+    {themes.map((t) => (
+      <button type="button" class="dot" data-theme-btn={t.id} aria-label={t.label} aria-pressed={t.id === 'blue'} style={`--c:${t.color}`}></button>
+    ))}
+  </div>
+</header>
+
+<style is:global>
+  /* teme – boja koja "svetli" na celoj stranici */
+  :root                   { --accent: #00c8ff; --accent-rgb: 0, 200, 255; }
+  [data-theme='red']      { --accent: #ff3b4a; --accent-rgb: 255, 59, 74; }
+  [data-theme='green']    { --accent: #22e06b; --accent-rgb: 34, 224, 107; }
+</style>
+
+<style>
+  .hd {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(10px, 1.6vw, 28px);
+    height: clamp(76px, 8.6vw, 144px);
+    padding: 0 clamp(14px, 2.6vw, 44px);
+    color: #fff;
+    font-family: 'Poppins', system-ui, sans-serif;
+    background: linear-gradient(180deg, rgba(4, 9, 20, .82), rgba(4, 9, 20, .5));
+  }
+  /* glossy linija ispod zaglavlja */
+  .hd::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), .9) 18%, #fff 50%, rgba(var(--accent-rgb), .9) 82%, transparent);
+    box-shadow: 0 0 14px 1px rgba(var(--accent-rgb), .65);
+    transition: box-shadow .3s, background .3s;
+  }
+
+  /* vertikalni glossy separatori */
+  .vline {
+    flex: none;
+    align-self: center;
+    width: 2px;
+    height: 72%;
+    background: linear-gradient(180deg, transparent, rgba(190, 215, 255, .85) 50%, transparent);
+    box-shadow: 0 0 8px rgba(120, 170, 255, .45);
+    opacity: .8;
+  }
+  .brand .vline { height: 62%; }
+
+  /* ---------- logo + tekst ---------- */
+  .brand { display: flex; align-items: center; gap: clamp(8px, 1.2vw, 18px); text-decoration: none; color: inherit; flex: none; height: 100%; }
+  .logo { width: clamp(58px, 7.9vw, 132px); aspect-ratio: 1; filter: drop-shadow(0 0 10px rgba(255, 190, 80, .35)); }
+  .logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .brand-txt { display: flex; flex-direction: column; gap: .2em; }
+  .brand-name {
+    position: relative;
+    display: inline-block;
+    font: italic 700 clamp(1.7rem, 3.3vw, 3.4rem)/1 'Poppins', system-ui, sans-serif;
+    letter-spacing: -.01em;
+    background: linear-gradient(180deg, #fff 20%, #b9ccec 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .45));
+  }
+  .brand-name::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 1) 50%, transparent 62%) no-repeat;
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+  .brand-sub { font: 500 clamp(.5rem, .78vw, .82rem)/1.2 'Poppins', system-ui, sans-serif; letter-spacing: .07em; color: #d3e1ff; white-space: nowrap; }
+  .brand:hover .brand-name::after, .brand:focus-visible .brand-name::after { animation: kd-sweep .9s ease-out; }
+
+  /* ---------- usluge (ikona iznad teksta) ---------- */
+  .main { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.8vw, 34px); flex: 1 1 auto; height: 100%; }
+  .main .vline { height: 80%; }
+  .item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5em; padding: 0 clamp(6px, 1.2vw, 24px); height: 100%; color: #fff; text-decoration: none; text-align: center; }
+  .item .ico { width: clamp(30px, 3.6vw, 60px); height: clamp(30px, 3.6vw, 60px); }
+  .item .ico svg { fill: var(--c); filter: drop-shadow(0 0 7px var(--c)); transition: filter .25s, transform .25s; }
+  .item .lbl { font: 600 clamp(.7rem, 1.02vw, 1.05rem)/1.15 'Poppins', system-ui, sans-serif; max-width: 9em; min-height: 2.3em; text-shadow: 0 1px 4px rgba(0, 0, 0, .7); transition: color .25s; }
+  .item:hover .ico svg, .item:focus-visible .ico svg { filter: drop-shadow(0 0 14px var(--c)) brightness(1.25); transform: translateY(-2px); }
+
+  /* ---------- desni linkovi (boja teme) ---------- */
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(2px, .5vw, 9px); flex: none; }
+  .link { display: flex; align-items: center; gap: .7em; color: #fff; text-decoration: none; font: 500 clamp(.72rem, 1vw, 1.02rem)/1.2 'Poppins', system-ui, sans-serif; white-space: nowrap; }
+  .link .ico { width: 1.5em; height: 1.5em; }
+  .link .ico svg { fill: var(--accent); filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), .8)); transition: filter .25s; }
+  .link:hover, .link:focus-visible { color: var(--accent); }
+  .link:hover .ico svg, .link:focus-visible .ico svg { filter: drop-shadow(0 0 12px var(--accent)) brightness(1.3); }
+
+  /* ---------- prekidači teme ---------- */
+  .themes { display: flex; gap: clamp(8px, 1vw, 16px); align-self: flex-start; margin-top: clamp(10px, 1.7vw, 30px); flex: none; }
+  .dot {
+    width: clamp(22px, 2.1vw, 36px);
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid var(--c);
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .12), rgba(0, 0, 0, .35));
+    box-shadow: 0 0 8px rgba(0, 0, 0, .6), 0 0 6px var(--c);
+    cursor: pointer;
+    position: relative;
+    transition: transform .2s, box-shadow .25s;
+  }
+  .dot::after { content: ''; position: absolute; inset: 27%; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); opacity: 0; transition: opacity .25s; }
+  .dot[aria-pressed='true']::after { opacity: 1; }
+  .dot:hover, .dot:focus-visible { transform: scale(1.1); }
+  .dot[aria-pressed='true'] { box-shadow: 0 0 18px 3px var(--c), inset 0 0 12px var(--c); }
+
+  /* ---------- kosi sjaj koji prelazi preko ikonice (samo unutar njenog oblika) ---------- */
+  .fx { position: relative; display: block; }
+  .fx svg { display: block; width: 100%; height: 100%; }
+  .fx::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    -webkit-mask: var(--mask) center / contain no-repeat;
+            mask: var(--mask) center / contain no-repeat;
+    background: linear-gradient(105deg, transparent 34%, rgba(255, 255, 255, .95) 50%, transparent 66%) no-repeat;
+    background-size: 300% 100%;
+    background-position: 100% 0;               /* mirovanje: sjaj je van ikonice */
+  }
+  :is(a, .brand):hover .fx::after, :is(a, .brand):focus-visible .fx::after { animation: kd-sweep .8s ease-out; }
+  @keyframes kd-sweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+  /* ---------- uži ekrani ---------- */
+  @media (max-width: 1100px) { .links, .v-links { display: none; } }
+  @media (max-width: 760px)  { .main, .v-main { display: none; } .brand-sub { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fx::after, .brand-name::after { animation: none !important; }
+    .item .ico svg { transition: none; }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-theme-btn]');
+  const mark = (t: string) => btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeBtn === t)));
+  mark(root.dataset.theme || 'blue');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const t = b.dataset.themeBtn!;
+      root.dataset.theme = t;
+      mark(t);
+      try { localStorage.setItem('kd-theme', t); } catch {}
+    })
+  );
+</script>
