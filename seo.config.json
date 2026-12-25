@@ -1,0 +1,29 @@
+{
+  "project_name": "test-sajt",
+  "project_type": "astro",
+  "phase": "development",
+  "local_url": null,
+  "preview_url": "https://test-sajt.kdizajn-top.workers.dev/",
+  "production_url": "kdizajn.top",
+  "canonical_url": null,
+  "features": {
+    "sitemap": true,
+    "robots_txt": true,
+    "structured_data": true
+  },
+  "integrations": {
+    "google_search_console": false,
+    "google_analytics_4": false
+  },
+  "data_sources": [],
+  "notes": "Ne čuvati lozinke, API ključeve ni tokene u ovom fajlu.",
+  "exclude_sitemap_paths": [],
+  "exclude_noindex_paths": [],
+  "updated_at": "2026-12-24T21:58:19",
+  "base_path": "/",
+  "tracking": {
+    "ga4_id": null,
+    "gsc_verified": false,
+    "extra_notes": null
+  }
+}

@@ -1,0 +1,29 @@
+# SEO dokumentacija — test-sajt
+
+## Osnovni podaci
+- Tip projekta: astro
+- Faza: Razvoj
+- Produkcioni domen: nije definisan
+- Preview domen: nije definisan
+
+## Pravila projekta
+- Ne pretpostavljati da projekat ima katalog, proizvode, kategorije ili grupe.
+- Ako postoje generisane stranice, proveriti da li su uključene u sitemap.xml.
+- Važne stranice treba da imaju jedinstven title, meta description i canonical.
+- Proveriti Open Graph, robots direktive i JSON-LD kada su relevantni.
+- Informativne slike treba da imaju smislen ALT; dekorativne mogu imati prazan ALT.
+- Preview okruženje ne sme biti indeksirano niti korišćeno kao produkcioni canonical.
+- Pre objave proveriti sitemap.xml, robots.txt, HTTPS i canonical URL adrese.
+- Pri prelasku na produkciju ukloniti preview noindex pravila.
+
+## Faze projekta
+1. Razvoj — lokalni rad; domen nije obavezan.
+2. Testiranje / Preview — proveriti objavljeni preview i sprečiti indeksiranje.
+3. Spremno za objavu — domen je definisan; izvršiti završne provere.
+4. Objavljeno — proveriti produkcioni sajt, sitemap, robots, canonical i indeksiranje.
+
+## Integracije
+Google Search Console i GA4 su odvojene integracije; njihovo odsustvo samo po sebi ne blokira objavu.
+
+## Bezbednost
+Ne stavljati lozinke, API ključeve, tokene ili druge tajne podatke u GitHub.
